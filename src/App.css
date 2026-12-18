@@ -1,41 +1,397 @@
-#root {
-  max-width: 1280px;
+/* 1. Application layout */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 850px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 60px 24px 80px;
+  flex: 1;
+}
+
+/* 2. Header and navigation */
+
+.site-header {
+  background-color: var(--green);
+  color: var(--white);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 28px;
+}
+
+.site-header nav a {
+  font-size: 13px;
+  color: #e0e7d9;
+}
+
+.site-header nav a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+/* 3. Page headings */
+
+.page-heading {
+  margin-bottom: 36px;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.page-heading h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -2px;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* 4. Buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--green);
+  color: var(--white);
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 500;
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.button:hover {
+  background-color: var(--green-dark);
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
+.button-secondary {
+  background-color: transparent;
+  border-color: var(--border);
+  color: var(--green);
+}
+
+.button-secondary:hover {
+  background-color: var(--sage);
+}
+
+.button-danger {
+  background-color: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.button-danger:hover {
+  background-color: var(--danger);
+  color: white;
+}
+
+/* 5. Search toolbar */
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 18px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--white);
+  color: var(--green);
+}
+
+.search-input::placeholder {
+  color: var(--muted);
+}
+
+/* 6. Contact list */
+
+.list-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.alphabet {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+  color: var(--muted);
+  margin: 22px 0 10px;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin-bottom: 8px;
+  transition: background-color 0.2s;
+}
+
+.contact-card:hover {
+  background-color: #e9ede3;
+  border-color: #aebba7;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--sage);
+  color: var(--green);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.contact-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-text h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.contact-text p {
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.arrow {
+  color: var(--muted);
+  font-size: 20px;
+}
+
+/* 7. Contact details */
+
+.back-link {
+  display: inline-block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.detail-card,
+.contact-form {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 36px;
+}
+
+.profile-header {
+  text-align: center;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 15px;
+}
+
+.avatar-large {
+  width: 88px;
+  height: 88px;
+  font-size: 27px;
+  margin: 0 auto 18px;
+}
+
+.profile-header h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.profile-header p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.info-row {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.info-row span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.info-row p,
+.info-row a {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.info-row a:hover {
+  text-decoration: underline;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+/* 8. Contact forms */
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 13px 15px;
+  background-color: #fafaf7;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--green);
+}
+
+.form-group input::placeholder {
+  color: var(--muted);
+}
+
+/* 9. Messages */
+
+.message {
+  text-align: center;
+  color: var(--muted);
+  padding: 35px 0;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 14px;
+  margin: 15px 0;
+}
+
+/* 10. Footer */
+
+.site-footer {
+  width: calc(100% - 48px);
+  max-width: 802px;
+  margin: 0 auto;
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* 11. Responsive layout */
+
+@media (max-width: 600px) {
+  .container {
+    padding: 35px 20px 50px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .header-inner {
+    padding: 20px;
+    flex-wrap: wrap;
   }
-}
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
+  .brand {
+    font-size: 26px;
   }
-}
 
-.card {
-  padding: 2em;
-}
+  .site-header nav {
+    gap: 18px;
+  }
 
-.read-the-docs {
-  color: #888;
+  .page-heading h1 {
+    font-size: 42px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .contact-card {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .detail-card,
+  .contact-form {
+    padding: 24px;
+  }
+
+  .actions .button {
+    flex: 1;
+  }
+
+  .list-heading {
+    font-size: 9px;
+  }
 }
